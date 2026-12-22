@@ -44,6 +44,14 @@ Codex job status appears in gray directly below the session state and cost estim
 
 ## Voice settings
 
-Agent-talk uses GPT-Live 1.2 through Vercel AI Gateway. It has no terminal, CLI, or config-file setting for voice, speaking pace, or reply timing. **M** mutes the microphone; **C** only opens display preferences. The browser preview's animation speed does not affect audio.
+Agent-talk uses GPT-Live 1.2 through Vercel AI Gateway. Use `--pace` with `slow`, `normal` (the default), or `fast` when you launch it:
+
+```sh
+node bin/agent-talk.mjs --pace slow
+```
+
+The flag overrides `AGENT_TALK_VOICE_PACE`. If you run `relay/server.mjs` separately, set that environment variable on the relay, not the terminal client. Restart agent-talk (or the standalone relay) to change the setting. The pace is a model instruction, not a fixed playback multiplier. Other values are rejected when starting voice.
+
+Agent-talk does not expose voice selection or reply timing. **M** mutes the microphone; **C** only opens display preferences. The browser preview's animation speed does not affect audio.
 
 For integrations that call GPT-Live directly, OpenAI documents `audio.output.voice` (default: `marin`) and `speech_eagerness` (`low`, `medium`, or `high`; default: `medium`). Both are set at session startup. Speech eagerness controls how soon the model starts replying during a pause, not how fast it talks. To change speaking pace, OpenAI recommends prompting the model to speak faster or slower rather than setting a numeric speed. See [Managing GPT-Live sessions](https://developers.openai.com/api/docs/guides/live-conversations).
