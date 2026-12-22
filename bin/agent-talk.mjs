@@ -61,7 +61,7 @@ async function freePort() {
 async function run() {
   const args=process.argv.slice(2);
   if(args.includes('--help') || args.includes('-h')) {
-    console.log('agent-talk\nUsage: agent-talk [--pace slow|normal|fast]\n       agent-talk [setup | preview | --demo | --help]\n       agent-talk install-codex-voice-action [PROJECT_DIR ...]\n\nChoose an agent, filter your chats, and press Enter to start voice.\nCodex supported; Claude coming soon.\nRequires macOS, Swift command line tools, Codex CLI with queue support,\nand an AI Gateway token. S start, X stop, M mute, Q quit.\ninstall-codex-voice-action adds a Codex Voice toolbar action to each project (default: current directory).\nsetup replaces the saved token; AI_GATEWAY_API_KEY overrides saved credentials.\n--pace sets speaking pace (default: normal) and overrides AGENT_TALK_VOICE_PACE.');return;
+    console.log('agent-talk\nUsage: agent-talk [--pace slow|normal|fast]\n       agent-talk [setup | preview | --demo | --help]\n       agent-talk install-codex-voice-action [PROJECT_DIR ...]\n\nChoose an agent, filter your chats, and press Enter to start voice.\nCodex supported; Claude coming soon.\nRequires macOS, Swift command line tools, Codex CLI with queue support,\nand an AI Gateway token. S start, X stop, M mute, Q quit.\ninstall-codex-voice-action adds a Codex Voice toolbar action to each project (default: current directory).\nsetup replaces the saved token; AI_GATEWAY_API_KEY overrides saved credentials.\n--pace sets speaking pace (default: normal).');return;
   }
   if(args[0]==='preview') { if(args.length!==1)throw Error('Usage: agent-talk preview');return preview(); }
   if(args[0]==='install-codex-voice-action') {
@@ -73,8 +73,8 @@ async function run() {
   if (!command) {
     const {values, tokens} = parseArgs({args, options:{pace:{type:'string'}}, tokens:true});
     if (tokens.length > 1) throw Error('Pass --pace only once.');
-    pace = values.pace ?? process.env.AGENT_TALK_VOICE_PACE;
-    voicePaceInstruction(pace, values.pace === undefined ? 'AGENT_TALK_VOICE_PACE' : '--pace');
+    pace = values.pace;
+    voicePaceInstruction(pace, '--pace');
   }
   if(!process.stdin.isTTY || !process.stdout.isTTY) throw Error('Run agent-talk in an interactive terminal.');
   if(command==='--demo') return terminal(['--demo']);

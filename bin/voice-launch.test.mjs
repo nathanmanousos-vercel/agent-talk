@@ -6,8 +6,10 @@ const run = (args, pace = 'invalid') => spawnSync(process.execPath, ['bin/agent-
   encoding: 'utf8', env: {...process.env, AGENT_TALK_VOICE_PACE: pace},
 });
 
-test('the voice CLI advertises and accepts --pace, overriding the environment', () => {
-  assert.match(run(['--help']).stdout, /--pace slow\|normal\|fast/);
+test('the voice CLI advertises and accepts --pace as the only public pace setting', () => {
+  const help = run(['--help']).stdout;
+  assert.match(help, /--pace slow\|normal\|fast/);
+  assert.doesNotMatch(help, /AGENT_TALK_VOICE_PACE/);
   const result = run(['--pace','fast']);
   assert.match(result.stderr, /interactive terminal/);
   assert.doesNotMatch(result.stderr, /Unknown argument|must be slow/);
@@ -22,7 +24,6 @@ test('the voice CLI rejects invalid, missing, or repeated pace values before sta
   }
 });
 
-test('the voice CLI validates its environment fallback', () => {
-  assert.match(run([]).stderr, /AGENT_TALK_VOICE_PACE must be slow, normal, or fast/);
-  assert.match(run([], 'slow').stderr, /interactive terminal/);
+test('the public CLI ignores inherited values for the internal relay setting', () => {
+  assert.match(run([]).stderr, /interactive terminal/);
 });

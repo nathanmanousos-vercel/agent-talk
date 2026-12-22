@@ -10,7 +10,7 @@ node relay/server.mjs
 
 The default origin is `http://127.0.0.1:4320`; `PORT` overrides the port. The root serves a minimal token bootstrap for local clients. Session, diagnostics, and chat-list endpoints require the local bearer token; the voice WebSocket requires the token and matching origin. This relay has no browser UI.
 
-`CODEX_BIN` overrides the Codex executable. `AGENT_TALK_VOICE_PACE` sets the requested speaking pace (`slow`, `normal`, or `fast`) for sessions started by this relay. `CODEX_VOICE_DIAGNOSTICS_PATH` overrides the diagnostic log path. Logs contain bounded stage/status metadata rather than messages, credentials, or audio.
+`CODEX_BIN` overrides the Codex executable. `CODEX_VOICE_DIAGNOSTICS_PATH` overrides the diagnostic log path. Logs contain bounded stage/status metadata rather than messages, credentials, or audio.
 
 An optional smoke test uses real Gateway voice and simulated Codex queue/history. It consumes Gateway credits and never submits a real chat message. Supply a mono signed little-endian 24 kHz PCM recording:
 

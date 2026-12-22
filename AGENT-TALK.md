@@ -8,6 +8,6 @@ First launch prompts for an AI Gateway token without echoing it. It is saved as 
 
 S starts, X stops voice, M mutes, Q exits. Esc cancels a picker. `npx agent-talk --demo` previews the UI without credentials, audio, or billing. The CLI manages its own loopback relay and shuts it down on exit. Diagnostics stay under the user config directory.
 
-Run `npx agent-talk --pace fast` or `npx agent-talk --pace slow` to request a different speaking pace. The flag overrides `AGENT_TALK_VOICE_PACE`; if neither is set, the pace is `normal`. This changes the voice instructions, not playback speed or reply timing. Restart agent-talk to change it.
+Use `npx agent-talk --pace fast` to request faster speech. `--pace` accepts `slow`, `normal` (the default), or `fast`.
 
 This package does not provide an API for opening/running commands in the Codex app's integrated terminal.
